@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>243x | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --surface: #020617;
+      --card: #020617;
+      --primary: #38bdf8;
+      --accent: #6366f1;
+      --text-main: #e5e7eb;
+      --text-sub: #9ca3af;
+      --border-soft: #1f2933;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.2), transparent 55%),
+                  var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 18px;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background: #020617;
+    }
+
+    .logo-text {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 12px;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .top-nav button {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .top-nav button:hover {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--primary);
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .panel {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 18px 18px 18px;
+    }
+
+    .panel-main {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .profile-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: radial-gradient(circle at 30% 20%, #e5f3ff, #0f172a 55%);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+    }
+
+    .name-role {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .name {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .role {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .location {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-sub);
+      background: #020617;
+    }
+
+    .section-header {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .about-text {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #020617;
+      color: var(--text-sub);
+    }
+
+    .section-card {
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 12px 12px 10px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+    }
+
+    .section-pill {
+      font-size: 0.72rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 1);
+      color: var(--text-sub);
+    }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .exp {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 6px 10px;
+      padding: 7px 7px 7px;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: #020617;
+      font-size: 0.84rem;
+    }
+
+    .exp-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .exp-name {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .exp-role {
+      color: var(--text-sub);
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+    }
+
+    .exp-meta span {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 1);
+      background: #020617;
+    }
+
+    .exp-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      text-align: right;
+      color: var(--text-sub);
+      font-size: 0.78rem;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .skill-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: #020617;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .socials-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .social {
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 1);
+      background: #020617;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+    }
+
+    .social a {
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-sub);
+    }
+
+    .social-value {
+      font-weight: 500;
+    }
+
+    @media (max-width: 840px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .panel {
+        order: 1;
+      }
+
+      .panel-main {
+        order: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top-bar">
+      <div class="logo-mark">
+        <div class="logo-circle">24</div>
+        <div class="logo-text">two four three x</div>
+      </div>
+      <nav class="top-nav">
+        <button data-target="about">About</button>
+        <button data-target="experience">Experience</button>
+        <button data-target="skills">Skills</button>
+        <button data-target="socials">Socials</button>
+      </nav>
+    </header>
+
+    <div class="shell">
+      <aside class="panel" id="profile">
+        <div class="profile-block">
+          <div class="avatar"></div>
+          <div class="name-role">
+            <div class="name">243x</div>
+            <div class="role">Java Developer & Minecraft Staff</div>
+            <div class="location">United Kingdom</div>
+          </div>
+          <div class="chip-row">
+            <div class="chip">SMP / Network Staff</div>
+            <div class="chip">Custom Items & Runes</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="section-header">Summary</div>
+          <p class="about-text">
+            I work on Minecraft servers as both a developer and staff member, focusing on clean punishments,
+            custom gameplay features and stable communities.
+          </p>
+        </div>
+      </aside>
+
+      <main class="panel-main">
+        <section id="about">
+          <div class="section-card">
+            <div class="section-title-row">
+              <div class="section-title">About</div>
+              <div class="section-pill">Profile</div>
+            </div>
+            <p class="about-text">
+              Minecraft-focused Java developer with experience across multiple SMP and network servers. I handle
+              moderation, punishment systems and staff work, while also contributing to custom items, runes and
+              quality-of-life features for players.
+            </p>
+            <div class="tag-grid">
+              <span class="tag">Java</span>
+              <span class="tag">Spigot / Paper</span>
+              <span class="tag">Staff Management</span>
+              <span class="tag">Community Focused</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience">
+          <div class="section-card" style="margin-top:12px;">
+            <div class="section-title-row">
+              <div class="section-title">Experience</div>
+              <div class="section-pill">Servers</div>
+            </div>
+            <div class="exp-list">
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">I Decour SMP</div>
+                  <div class="exp-role">Helper → Manager</div>
+                  <div class="exp-meta">
+                    <span>932 bans</span>
+                    <span>3,000+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Management & punishments</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Danillo SMP</div>
+                  <div class="exp-role">Developer</div>
+                  <div class="exp-meta">
+                    <span>Bug fixes</span>
+                    <span>Custom plugins</span>
+                    <span>100+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Gameplay & stability</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Arch Network</div>
+                  <div class="exp-role">Helper → Admin</div>
+                  <div class="exp-meta">
+                    <span>62 bans</span>
+                    <span>120+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Staff & support</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Beheaded Network</div>
+                  <div class="exp-role">Helper → Co-Owner</div>
+                  <div class="exp-meta">
+                    <span>~320 bans</span>
+                    <span>300+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Co-ownership & dev team</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Cashflow SMP</div>
+                  <div class="exp-role">Helper</div>
+                  <div class="exp-meta">
+                    <span>30+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>1 month • exposed owner for botting</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">ShadeSMP</div>
+                  <div class="exp-role">Mod → Sr.Admin</div>
+                  <div class="exp-meta">
+                    <span>~81 bans</span>
+                    <span>200+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>3 months</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">PlumSMP</div>
+                  <div class="exp-role">Helper</div>
+                  <div class="exp-meta">
+                    <span>1,300+ members</span>
+                    <span>~12h playtime</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Current</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Titangenz</div>
+                  <div class="exp-role">Helper → Mod</div>
+                  <div class="exp-meta">
+                    <span>300+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Promoted in 1 week</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">PrismSMP</div>
+                  <div class="exp-role">Developer</div>
+                  <div class="exp-meta">
+                    <span>600+ members</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Features & fixes</div>
+                </div>
+              </div>
+
+              <div class="exp">
+                <div class="exp-main">
+                  <div class="exp-name">Xenon Network</div>
+                  <div class="exp-role">Admin</div>
+                  <div class="exp-meta">
+                    <span>Staff management</span>
+                  </div>
+                </div>
+                <div class="exp-side">
+                  <div>Gameplay oversight</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills">
+          <div class="section-card" style="margin-top:12px;">
+            <div class="section-title-row">
+              <div class="section-title">Skills</div>
+              <div class="section-pill">Core</div>
+            </div>
+            <div class="skills-grid">
+              <span class="skill-pill">Java development</span>
+              <span class="skill-pill">Plugin configuration</span>
+              <span class="skill-pill">Moderation & punishment handling</span>
+              <span class="skill-pill">Community support & growth</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="socials">
+          <div class="section-card" style="margin-top:12px;">
+            <div class="section-title-row">
+              <div class="section-title">Socials</div>
+              <div class="section-pill">Contact</div>
+            </div>
+            <div class="socials-grid">
+              <div class="social">
+                <a href="https://discord.com/users/891492352672280586" target="_blank" rel="noopener noreferrer">
+                  <div class="social-label">Discord</div>
+                  <div class="social-value">243x_</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll(".top-nav button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("data-target");
+        var el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
